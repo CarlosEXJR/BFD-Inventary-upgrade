@@ -1,205 +1,227 @@
-/* --- LAYOUT GERAL --- */
+/* --- 1. CONFIGURAÇÕES TEMA E CONTAINER (DARK MODE) --- */
 .importar-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 120px 20px 60px;
-  background-color: var(--bg-fundo);
+  padding: 100px 20px 60px; /* Reduzi um pouco o topo para não sumir no celular */
+  background-color: #12151d !important; /* Força o fundo escuro */
+  min-height: 100vh;
+  color: #ffffff;
 }
 
 .titulo-sessao {
-  color: var(--texto-cor);
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
   font-size: 2.2rem;
   font-weight: 700;
+  color: #ffffff !important;
 }
 
-/* Container Flex que divide a tela em duas partes */
+/* --- 2. O BOTÃO AZUL (BLINDADO) --- */
+.btn-scanner-toggle {
+    display: block !important; 
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 auto 30px auto;
+    width: 100%;
+    max-width: 600px;
+    background-color: #3b82f6 !important; 
+    color: #ffffff !important;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 9999; /* Fica na frente de tudo */
+}
+
+.btn-scanner-toggle:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* --- 3. CONTAINER DA CÂMERA --- */
+#leitor-camera {
+    border: 2px solid #333 !important;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #000 !important;
+    margin: 20px auto;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#leitor-camera video {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+}
+
+/* Botões internos da biblioteca (Permissão/Stop) */
+#leitor-camera button {
+    background-color: #27ae60 !important;
+    color: white !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    margin: 15px auto !important;
+    display: block !important;
+    font-weight: bold !important;
+}
+
+/* --- 4. LAYOUT FLEX (LADO A LADO) --- */
 .importar-flex-layout {
   display: flex;
   gap: 40px;
   justify-content: center;
   align-items: flex-start;
+  width: 100%;
 }
 
-/* --- GRUPO DE UPLOAD (COLUNA ESQUERDA) --- */
 .importar-sidebar {
   flex: 1;
   max-width: 500px;
 }
 
-.grupo-upload {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
+.card-importar-compacto {
+  flex: 1;
+  max-width: 450px;
+  background: #1e232f !important; /* Cor do card dark */
+  border: 1px solid #2d3546;
+  border-radius: 24px;
+  padding: 30px;
 }
 
-.legenda-grande {
-  color: var(--texto-cor);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.legenda-pequena {
-  color: var(--texto-cor);
-  font-size: 0.85rem;
-  margin: 0;
-}
-
-/* Área de Drop/Clique para selecionar o arquivo */
 .area-upload-lateral {
-  background: var(--azul-destaque);
+  background: #3b82f6;
   color: #ffffff;
   width: 100%;
   padding: 50px 0;
   border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 15px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  border: 2px dashed transparent;
 }
 
-.area-upload-lateral:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-  filter: brightness(1.1);
-}
-
-/* Estado Ativo: Quando o usuário já carregou um arquivo */
-.area-upload-lateral.ativo {
-  border-color: #ffffff;
-  background: #27ae60; /* Verde de sucesso */
-}
-
-.icon-upload { 
-  font-size: 2.5rem;
-}
-
-.text-upload { 
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* Selo com o nome do arquivo selecionado */
-.nome-arquivo-badge {
-  font-size: 0.85rem;
-  color: #27ae60;
-  background: rgba(39, 174, 96, 0.1);
-  padding: 8px 15px;
-  border-radius: 30px;
-  border: 1px solid rgba(39, 174, 96, 0.2);
-  font-weight: 600;
-}
-
-/* --- CARD DE AÇÕES E HISTÓRICO (COLUNA DIREITA) --- */
-.card-importar-compacto {
-  flex: 0 1 450px;
-  background: var(--bg-card);
-  border: 1px solid var(--borda-card);
-  border-radius: 24px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-.secao-confirmacao h3, 
-.secao-historico h3 {
-  color: var(--texto-cor);
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  font-weight: 700;
-}
-
-.btn-confirmar-import {
-  width: 100%;
-  padding: 16px;
-  background: var(--azul-destaque);
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-confirmar-import:hover:not(:disabled) {
-  filter: brightness(1.1);
-  transform: scale(1.02);
-}
-
-/* Estilo do botão desativado até que o arquivo seja selecionado */
-.btn-confirmar-import:disabled {
-  background: var(--bg-fundo);
-  color: var(--texto-secundario);
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.linha-divisor {
-  height: 1px;
-  background: var(--borda-card);
-  margin: 30px 0;
-}
-
-/* --- LISTA DE ÚLTIMAS IMPORTAÇÕES --- */
-.lista-historico {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.lista-historico li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--borda-card);
-}
-
-.hist-info strong { 
-  color: var(--texto-cor); 
-  font-size: 0.9rem; 
-  display: block; 
-}
-
-.hist-info span { 
-  color: var(--texto-secundario); 
-  font-size: 0.75rem; 
-}
-
-.hist-qtd { 
-  color: #27ae60; 
-  font-weight: 800; 
-  font-size: 0.9rem; 
-}
-
-/* Mensagens de Feedback */
-.msg-sucesso-small { color: #27ae60; font-size: 0.9rem; margin-top: 15px; font-weight: 600; text-align: center; }
-.msg-erro-small { color: #e74c3c; font-size: 0.9rem; margin-top: 15px; font-weight: 600; text-align: center; }
-
-/* --- RESPONSIVIDADE --- */
+/* --- 5. RESPONSIVIDADE (FIX PARA CELULAR) --- */
 @media (max-width: 900px) {
-  .importar-flex-layout { 
-    flex-direction: column; 
-    align-items: center; 
-  }
-  .importar-sidebar, 
-  .card-importar-compacto { 
-    width: 100%; 
-    max-width: 100%; 
-  }
-  .area-upload-lateral { 
-    padding: 40px 0; 
-  }
+    .importar-flex-layout { 
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .importar-sidebar, 
+    .card-importar-compacto { 
+        width: 100%; 
+        max-width: 100%; 
+    }
+
+    .btn-scanner-toggle {
+        width: 100% !important;
+        margin-top: 10px !important;
+        font-size: 1rem !important;
+        padding: 18px !important;
+    }
+
+    .importar-container {
+        padding-top: 60px !important; /* Evita que o botão suma no topo do celular */
+    }
+}
+
+/* Texto de status da biblioteca */
+#leitor-camera__dashboard_section_csr span {
+    color: #aaa !important;
+    font-size: 12px !important;
+    text-align: center;
+    display: block;
+}
+/* --- CARD DE AJUSTE PÓS-LEITURA --- */
+.card-ajuste-leitura {
+    background: #1e232f;
+    border: 2px solid #3b82f6;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.btn-fechar-card {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.codigo-label {
+    display: inline-block;
+    background: #2d3546;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #3b82f6;
+    margin-bottom: 15px;
+}
+
+.controle-qtd-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.btn-qtd {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-qtd {
+    width: 90px;
+    background: #000;
+    border: 1px solid #3b82f6;
+    color: #fff;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.txt-aviso-salvo {
+    color: #4ade80;
+    font-size: 11px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Garante que o input type number não mostre setinhas no celular */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
